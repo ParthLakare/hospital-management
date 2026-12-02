@@ -1,0 +1,17 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+   <table border="2">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_table }}
+        <button type="submit">YES</button>
+        <a href="{% url 'read_pat' %}"><button>View Patients</button></a>
+    </form>
+   </table>   
+
+
+
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'main.html' %}
+
+{% block content %}
+  
+   <h1>Update your details here..</h1>
+   <form method="post">
+    {% csrf_token %}
+    <input type="text" name="fn"
+    value="{{request.user.first_name}}" required><br>
+
+   <input type="text" name="ln"
+    value="{{request.user.last_name}}" required><br>
+
+    <input type="email" name="email"
+    value="{{request.user.email}}" required><br>
+
+    <input type="text" name="un"
+    value="{{request.user.username}}" required><br>
+
+    <button type="submit">SUBMIT</button>
+    <a class="button" href="{% url 'profile' %}">Back</a>
+
+
+
+
+   </form>
+ 
+
+{% endblock %}

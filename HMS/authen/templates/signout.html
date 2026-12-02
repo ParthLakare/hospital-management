@@ -1,0 +1,14 @@
+{% extends 'main.html' %}
+
+{% block content %}
+    
+   <h1>Are you sure wanna to logout</h1>
+   <form method="post">
+    {% csrf_token %}
+    <button type="submit">SUBMIT</button>
+    <a href="{% url 'profile' %}"></a>
+    <button type="button">NO</button>
+   </form>
+
+
+{% endblock %}

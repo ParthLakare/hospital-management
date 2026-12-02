@@ -1,0 +1,15 @@
+{% extends 'main.html' %}
+
+{% block title %}Update Patient{% endblock %}
+
+{% block content %}
+  <h1>Update Patient</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save changes</button>
+  </form>
+
+  <p><a href="{% url 'read_pat' %}">Back to patients</a></p>
+{% endblock %}

@@ -1,0 +1,169 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Modern Hospital Management System for managing doctors, patients and appointments.">
+
+  <meta name="theme-color" content="#101c32">
+
+  <title>{% block title %}MediCore | Hospital Management{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'style.css' %}?v=10">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="site-header">
+
+    <div class="container header-content">
+
+      <a class="brand" href="{% url 'read_app' %}">
+
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="12" fill="url(#brandGradient)"/>
+            <path d="M20 10V30M10 20H30"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="brandGradient" x1="0" y1="0" x2="40" y2="40">
+                <stop stop-color="#57D8D0"/>
+                <stop offset="1" stop-color="#3689F5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+
+        <span class="brand-text">
+          Medi<span>Core</span>
+          <small>HEALTHCARE MANAGEMENT</small>
+        </span>
+
+      </a>
+
+
+      <!-- NAVIGATION -->
+
+      <nav class="main-nav" aria-label="Main navigation">
+
+        <a href="{% url 'read_app' %}"
+           class="{% if request.resolver_match.url_name == 'read_app' %}active{% endif %}">
+          <span class="nav-icon">▦</span>
+          Appointments
+        </a>
+
+        <a href="{% url 'read_doc' %}"
+           class="{% if request.resolver_match.url_name == 'read_doc' %}active{% endif %}">
+          <span class="nav-icon">♙</span>
+          Doctors
+        </a>
+
+        <a href="{% url 'read_pat' %}"
+           class="{% if request.resolver_match.url_name == 'read_pat' %}active{% endif %}">
+          <span class="nav-icon">♡</span>
+          Patients
+        </a>
+
+      </nav>
+
+
+      <!-- HEADER STATUS -->
+
+      <div class="header-status">
+
+        <span class="status-indicator"></span>
+        {% if request.user.is_authenticated %}
+          <a href="{% url 'profile' %}">My account</a>
+          <a href="{% url 'signout' %}">Sign out</a>
+        {% else %}
+          <a href="{% url 'signin' %}">Sign in</a>
+          <a href="{% url 'signup' %}">Sign up</a>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+
+  <main class="container page-content">
+
+    <div class="page-topline">
+      <div class="page-breadcrumb">
+        <span>MEDICORE</span>
+        <span class="breadcrumb-divider">/</span>
+        <span>MANAGEMENT PORTAL</span>
+      </div>
+
+      <div class="today-label">
+        Healthcare Administration
+      </div>
+    </div>
+
+    {% if messages %}
+      <div class="messages" id="messages" role="status">
+        {% for message in messages %}
+          <p class="message message-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}
+
+    {% endblock %}
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div class="footer-brand">
+        <span class="footer-dot"></span>
+        MediCore Healthcare
+      </div>
+
+      <p>
+        © 2026 MediCore. All rights reserved.
+      </p>
+
+      <span class="footer-caption">
+        Designed for better healthcare management.
+      </span>
+
+    </div>
+
+  </footer>
+
+  <script>
+    window.setTimeout(function () {
+      const messageBox = document.getElementById('messages');
+      if (messageBox) {
+        messageBox.style.display = 'none';
+      }
+    }, 3000);
+  </script>
+
+</body>
+</html>

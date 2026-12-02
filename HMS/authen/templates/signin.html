@@ -1,0 +1,24 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+   <h1>Sign in your credintials... </h1>
+   <table border="2">
+    <form method="post">
+        {% csrf_token %}
+        <tr>
+            <input type="text" name="un" placeholder="Username" required>
+        </tr>
+        <tr>
+            <input type="password" name="pw" placeholder="Password" required>
+        </tr>
+        <tr>
+            <button type="submit">Login</button>
+        </tr>
+    </form>
+   </table>
+
+   <p>Don't Have an account?? Signup<a href="{% url 'signup' %}">Here..</a></p>
+
+
+   {% endblock %}

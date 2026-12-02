@@ -1,0 +1,18 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+myenv/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Local databases and generated files
+*.sqlite3
+*.db
+.DS_Store
+staticfiles/
+media/

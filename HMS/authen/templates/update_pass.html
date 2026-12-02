@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+
+{% block content %}
+  <h1>Update password</h1>
+  <form method="post">
+    {% csrf_token %}
+    <label for="old_p">Current password</label>
+    <input id="old_p" type="password" name="old_p" autocomplete="current-password" required>
+    <label for="new_p">New password</label>
+    <input id="new_p" type="password" name="new_p" autocomplete="new-password" required>
+    <label for="confirm_p">Confirm new password</label>
+    <input id="confirm_p" type="password" name="confirm_p" autocomplete="new-password" required>
+    <button type="submit">Update password</button>
+    <a class="button" href="{% url 'profile' %}">Back</a>
+  </form>
+{% endblock %}
